@@ -11,7 +11,7 @@ const CHARACTERS = [
     name: 'Саурон',
     img: './assets/char-sauron.png',
     thumbImg: './assets/char-sauron.png',
-    price: 150,
+    price: 35,
     specs: '4*2 см / матова ламінація',
     fanText: `Саурон — це не його справжнє ім'я, а зневажливе прізвисько, яке йому дали ельфи, що означає «Огидний» або «Зламаний». Сам же він називав себе Тар-Майрон («Чудовий Володар») і люто ненавидів, коли вороги кликали його Сауроном.`,
     giftText: `Звісно, Саурон — абсолютне зло і головний рушій усіх неприємностей у світі Толкіна. Але його канонічний шолом і харизма настільки потужні, що навіть темна сторона виглядає дуже епічно. Якщо хочеш вразити фаната — бери не вагаючись, від цього образу всі будуть у захваті!`
@@ -21,7 +21,7 @@ const CHARACTERS = [
     name: 'Барлог',
     img: './assets/char-barlog.png',
     thumbImg: './assets/char-barlog.png',
-    price: 150,
+    price: 35,
     specs: '4*2 см / матова ламінація',
     fanText: `Вогняний батіг Балрога — це не просто атрибут для залякування. Вогнева батожиноподібна зброя у лорі Толкіна уособлює його здатність підкоряти волю менших темних створінь та буквально заганяти орків і драконів у бій проти їхнього бажання.`,
     giftText: `Той самий вогняний гігант, через якого Ґандальф епічно гепнув палицею об міст і закричав легендарне «ТИ НЕ ПРОЙДЕШ!». Балрог один із найвпізнаваніших монстрів усього фентезі. Чудово підійде шанувальникам епічних битв та поціновувачам похмурих фентезі-монстрів.`
@@ -31,7 +31,7 @@ const CHARACTERS = [
     name: 'Назгул',
     img: './assets/char-nazgul.png',
     thumbImg: './assets/char-nazgul.png',
-    price: 150,
+    price: 35,
     specs: '4*2 см / матова ламінація',
     fanText: `Назгули не можуть просто так пересуватися без оболонки, вони невидимі навіть для самих себе. Чорні плащі та коні потрібні їм не для краси, а щоб надавати їхній безтілесній формі матеріальних обрисів у світі живих. Вони бояться сонця не через біль, а тому що сонячне світло послаблює їхній розум і волю.`,
     giftText: `Назгули — це легендарні темні вершники та найстрашніші слуги Саурона. Їхній культовий готичний шолом із темною порожнечею всередині один із найвпізнаваніших символів «Володаря Перснів». Це ідеальний вибір для шанувальників похмурої готики і таємничих, темних чаклунів.`
@@ -41,7 +41,7 @@ const CHARACTERS = [
     name: 'Ельфи Лихолісся',
     img: './assets/char-woodland.png',
     thumbImg: './assets/char-woodland.png',
-    price: 150,
+    price: 35,
     specs: '4*2 см / матова ламінація',
     fanText: `На відміну від ельфів Рівенделлу чи Ліндону, більшість лісових ельфів Лихолісся ніколи не бачили моря й не прагнули відпливати до Безсмертних Земель (Валінору).`,
     giftText: `Шолом ельфів з темного Лихолісся, яке є домівкою Леголаса. Ці ельфи більш дикі, спритні та безжальні до ворогів. Вони ідеально стріляють із луків та безшумно пересуваються лісом. Чудово підійде фанатам Леголаса.`
@@ -51,7 +51,7 @@ const CHARACTERS = [
     name: 'Смауг',
     img: './assets/char-smaug.png',
     thumbImg: './assets/char-smaug.png',
-    price: 150,
+    price: 35,
     specs: '4*2 см / матова ламінація',
     fanText: `Смауг був останнім із «Великих Драконів» Середзем'я, здатних вивергати полум'я такої сили, яке теоретично могло б розплавити Персні Влади (окрім Єдиного Персня). Після його загибелі в Есґароті доба вогнедишних крилатих велетнів у світі Толкіна остаточно завершилася.`,
     giftText: `Головний дракон Середзем'я, який віджав гору золота у гномів і дуже не любить, коли його турбують. Смауг — це уособлення величі, хитрості та золотої жадібності. Чудово підійде тим, хто обожнює драконів або історію «Гобіта».`
@@ -61,7 +61,7 @@ const CHARACTERS = [
     name: 'Імладріс',
     img: './assets/char-imladris.png',
     thumbImg: './assets/char-imladris.png',
-    price: 150,
+    price: 35,
     specs: '4*2 см / матова ламінація',
     fanText: `Воїни Імладріса — це спадкоємці давнього народу Нолдор, найкращих ковалів Середзем'я. Їхня броня виготовлялася за давніми технологіями з особливих сплавів: вона була втричі легшою за людську, але витримувала прямі удари важких оркських сокир. Також цей захист мав високий опір темній магії та отруйним моргульським клинкам.`,
     giftText: `Легендарна броня ельфів, які є найелегантнішими і найвправнішими воїнами Середзем'я. Підійде шанувальникам ельфійської естетики, витончених деталей та красивого фентезі.`
@@ -79,7 +79,7 @@ let currentModal = -1; // -1 = closed
 let deliveryMode = 'branch'; // 'branch' | 'courier'
 let paymentMode = 'card';    // 'card' | 'gpay'
 let deliveryFeeAdded = false;
-const DELIVERY_FEE = 110;
+const DELIVERY_FEE = 115;
 
 // ============================================================
 // HELPERS
@@ -149,6 +149,31 @@ function addSelectedChar() {
   charQty = 1;
   document.getElementById('charQty').textContent = 1;
   flashAddedFeedback('char');
+}
+
+function addCharFromGrid(idx, e) {
+  if (e) {
+    e.stopPropagation();
+    e.preventDefault();
+  }
+  const ch = CHARACTERS[idx];
+  const existing = cart.find(i => i.id_char === ch.id);
+  if (existing) {
+    existing.qty += 1;
+  } else {
+    cart.push({
+      id: generateCartItemId(),
+      id_char: ch.id,
+      type: 'single',
+      name: ch.name,
+      price: ch.price,
+      img: ch.img,
+      desc: ch.specs,
+      qty: 1
+    });
+  }
+  updateCartCounter();
+  openCartModal();
 }
 
 function flashAddedFeedback(which) {
@@ -280,6 +305,20 @@ function showStep(stepId) {
   document.getElementById('modalContainer').scrollTop = 0;
 }
 
+function updateStepBars(step) {
+  document.querySelectorAll('.checkout-steps-bar').forEach(bar => {
+    bar.querySelectorAll('.checkout-step-tab').forEach(tab => {
+      const s = parseInt(tab.getAttribute('data-step'), 10);
+      tab.classList.remove('active', 'done');
+      if (s === step) {
+        tab.classList.add('active');
+      } else if (s < step) {
+        tab.classList.add('done');
+      }
+    });
+  });
+}
+
 function goToStep(step) {
   // Validation per step
   if (step === 2) {
@@ -293,8 +332,9 @@ function goToStep(step) {
   const steps = ['stepCart', 'stepPersonal', 'stepDelivery', 'stepPayment', 'stepConfirmed'];
   showStep(steps[step]);
 
-  // Render receipts
+  // Render receipts and update step bars
   if (step >= 1 && step <= 3) {
+    updateStepBars(step);
     const colId = ['receiptStep1', 'receiptStep2', 'receiptStep3'][step - 1];
     renderReceipt(colId);
   }
@@ -413,8 +453,27 @@ function switchDelivery(mode) {
   deliveryMode = mode;
   document.getElementById('radioIconBranch').classList.toggle('selected', mode === 'branch');
   document.getElementById('radioIconCourier').classList.toggle('selected', mode === 'courier');
-  document.getElementById('branchFields').classList.toggle('hidden', mode !== 'branch');
-  document.getElementById('courierFields').classList.toggle('hidden', mode !== 'courier');
+  
+  const branchEl = document.getElementById('branchFields');
+  const courierEl = document.getElementById('courierFields');
+  if (branchEl) {
+    if (mode === 'branch') {
+      branchEl.classList.remove('hidden');
+      branchEl.style.display = 'flex';
+    } else {
+      branchEl.classList.add('hidden');
+      branchEl.style.display = 'none';
+    }
+  }
+  if (courierEl) {
+    if (mode === 'courier') {
+      courierEl.classList.remove('hidden');
+      courierEl.style.display = 'flex';
+    } else {
+      courierEl.classList.add('hidden');
+      courierEl.style.display = 'none';
+    }
+  }
 }
 
 // ============================================================
@@ -424,7 +483,16 @@ function switchPayment(mode) {
   paymentMode = mode;
   document.getElementById('radioIconCard').classList.toggle('selected', mode === 'card');
   document.getElementById('radioIconGPay').classList.toggle('selected', mode === 'gpay');
-  document.getElementById('cardFields').classList.toggle('hidden', mode !== 'card');
+  const cardEl = document.getElementById('cardFields');
+  if (cardEl) {
+    if (mode === 'card') {
+      cardEl.classList.remove('hidden');
+      cardEl.style.display = 'flex';
+    } else {
+      cardEl.classList.add('hidden');
+      cardEl.style.display = 'none';
+    }
+  }
 }
 
 // ============================================================
@@ -461,14 +529,14 @@ function validateDelivery() {
   if (deliveryMode === 'branch') {
     ['inp_city', 'inp_branch'].forEach(id => {
       const el = document.getElementById(id);
-      if (!el.value.trim()) { el.classList.add('error'); valid = false; }
-      else el.classList.remove('error');
+      if (el && !el.value.trim()) { el.classList.add('error'); valid = false; }
+      else if (el) el.classList.remove('error');
     });
   } else {
-    ['inp_city2', 'inp_address'].forEach(id => {
+    ['inp_city2', 'inp_street', 'inp_house'].forEach(id => {
       const el = document.getElementById(id);
-      if (!el.value.trim()) { el.classList.add('error'); valid = false; }
-      else el.classList.remove('error');
+      if (el && !el.value.trim()) { el.classList.add('error'); valid = false; }
+      else if (el) el.classList.remove('error');
     });
   }
   return valid;
@@ -491,7 +559,7 @@ document.addEventListener('keydown', e => {
 });
 
 // ============================================================
-// HIDE SPLINE LOGO IN SHADOW DOM
+// HIDE SPLINE LOGO & CRISP 3D QUALITY / ZOOM SETUP
 // ============================================================
 function hideSplineLogo() {
   const viewer = document.querySelector('spline-viewer');
@@ -516,6 +584,52 @@ function hideSplineLogo() {
   setTimeout(() => clearInterval(interval), 6000);
 }
 
+function setupSplineQuality() {
+  const viewer = document.querySelector('spline-viewer');
+  if (!viewer) return;
+
+  const configureSpline = () => {
+    try {
+      const app = viewer._app || viewer._spline || viewer.spline;
+      if (app) {
+        if (app.renderer && typeof app.renderer.setPixelRatio === 'function') {
+          app.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        }
+        if (typeof app.setZoom === 'function') {
+          app.setZoom(1.35);
+        } else if (app.camera) {
+          if (app.camera.zoom !== undefined) {
+            app.camera.zoom = 1.35;
+            if (typeof app.camera.updateProjectionMatrix === 'function') {
+              app.camera.updateProjectionMatrix();
+            }
+          }
+        }
+      }
+      if (viewer.shadowRoot) {
+        const canvas = viewer.shadowRoot.querySelector('canvas');
+        if (canvas) {
+          canvas.style.transform = 'none';
+        }
+      }
+    } catch (e) {
+      console.warn('Spline zoom setup:', e);
+    }
+  };
+
+  configureSpline();
+  viewer.addEventListener('load', configureSpline);
+  let tries = 0;
+  const poll = setInterval(() => {
+    tries++;
+    const app = viewer._app || viewer._spline || viewer.spline;
+    if (app || tries > 25) {
+      clearInterval(poll);
+      if (app) configureSpline();
+    }
+  }, 200);
+}
+
 // ============================================================
 // INPUT FORMATTING & INITIALIZATION
 // ============================================================
@@ -537,8 +651,9 @@ document.addEventListener('DOMContentLoaded', () => {
   // Initialize char detail with first character (all cards inactive)
   initCharDetail();
 
-  // Hide Spline logo in shadowRoot
+  // Hide Spline logo & configure crisp 3D rendering
   hideSplineLogo();
+  setupSplineQuality();
 
   // Scroll margins
   document.getElementById('charDetailSection').style.scrollMarginTop = '90px';

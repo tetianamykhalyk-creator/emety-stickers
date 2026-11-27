@@ -71,11 +71,14 @@ input, textarea { outline: none; font-family: var(--font-gotham); font-weight: 3
   border-bottom: 1px solid var(--border-section);
   font-family: 'Gotham', sans-serif;
   font-weight: 500;
+  padding-left: 79px;
+  padding-right: 79px;
 }
 .header-inner {
-  max-width: 1440px;
+  width: 100%;
+  max-width: 100%;
   margin: 0 auto;
-  padding: 0 68px;
+  padding: 0;
   height: 80px;
   display: flex;
   align-items: center;
@@ -102,14 +105,31 @@ input, textarea { outline: none; font-family: var(--font-gotham); font-weight: 3
   line-height: var(--lh-tight);
   text-transform: uppercase;
   color: var(--white);
-  display: flex;
+  display: inline-flex;
   align-items: center;
   gap: 8px;
   padding: 12px 2px;
   position: relative;
   transition: opacity 0.2s;
 }
-.nav-btn:hover { opacity: 0.75; }
+.nav-btn::after {
+  content: '';
+  position: absolute;
+  bottom: 6px;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: #FFF;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+.nav-btn:hover::after {
+  transform: scaleX(1);
+}
+.nav-btn:hover {
+  opacity: 1;
+}
 .cart-nav-btn { position: relative; }
 .cart-icon-img { width: 24px; height: 24px; }
 .cart-counter {
@@ -235,6 +255,7 @@ input, textarea { outline: none; font-family: var(--font-gotham); font-weight: 3
   justify-content: space-between;
   height: 725px;
   position: relative;
+  overflow: hidden;
 }
 .section-3d-label-top,
 .section-3d-label-bottom {
@@ -245,6 +266,7 @@ input, textarea { outline: none; font-family: var(--font-gotham); font-weight: 3
   text-transform: uppercase;
   color: var(--white);
   align-self: flex-start;
+  z-index: 2;
 }
 .section-3d-label-bottom { align-self: flex-end; }
 .spline-container {
@@ -296,7 +318,6 @@ spline-viewer {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 40px;
 }
 .sticker-card-left {
   display: flex;
@@ -431,7 +452,7 @@ spline-viewer {
 .acc-hint {
   font-family: var(--font-mono);
   font-weight: 400;
-  font-size: 15px;
+  font-size: 16px;
   line-height: var(--lh-tight);
   text-transform: uppercase;
   color: var(--gray-text);
@@ -455,8 +476,8 @@ spline-viewer {
   padding: 20px 0 30px;
 }
 .accordion-body p {
-  font-family: 'Gotham', sans-serif;
-  font-weight: 300;
+  font-family: var(--font-mono);
+  font-weight: 400;
   font-size: 16px;
   line-height: 24px;
   color: var(--white);
@@ -596,6 +617,16 @@ spline-viewer {
   transition: transform 0.3s;
 }
 .char-card:hover .char-card-img { transform: scale(1.05); }
+
+.char-card-img[src*="sauron"],
+.char-card-img[src*="nazgul"] {
+  transform: scale(0.84);
+}
+.char-card:hover .char-card-img[src*="sauron"],
+.char-card:hover .char-card-img[src*="nazgul"] {
+  transform: scale(0.88);
+}
+
 .char-card-hover-overlay {
   position: absolute;
   inset: 0;
@@ -624,7 +655,7 @@ spline-viewer {
 }
 .char-hover-price {
   position: absolute;
-  bottom: 24px;
+  bottom: 12px;
   left: 24px;
   font-family: 'Gotham', sans-serif;
   font-weight: 300;
@@ -675,24 +706,39 @@ spline-viewer {
   border-top: 1px solid var(--border-section);
 }
 .footer-inner {
-  max-width: 1312px;
-  margin: 0 auto;
-  position: relative;
+  width: 100%;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
+  position: relative;
+}
+.footer-col-logo {
+  width: 426px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: flex-start;
 }
 .footer-bg-img {
   width: 317px;
   height: 136px;
   object-fit: contain;
-  margin-right: auto;
+  margin-left: 0 !important;
+  padding-left: 0 !important;
   pointer-events: none;
 }
-.footer-nav {
+.footer-col-nav1 {
+  width: 382px;
+  flex-shrink: 0;
   display: flex;
-  gap: 160px;
-  justify-content: flex-end;
+  justify-content: flex-start;
+  padding-left: calc(50% - 43px);
+  box-sizing: border-box;
+}
+.footer-col-nav2 {
+  width: 491px;
+  flex-shrink: 0;
+  display: flex;
+  justify-content: flex-start;
 }
 .footer-col {
   display: flex;
@@ -707,7 +753,7 @@ spline-viewer {
   text-transform: uppercase;
   color: var(--white);
   display: inline-flex;
-  padding: 12px 18px;
+  padding: 12px 18px 12px 0;
   align-items: center;
   gap: 20px;
   background: transparent;
@@ -719,6 +765,9 @@ spline-viewer {
   background: var(--brand-primary, #284028);
   border: 1px solid transparent;
   color: var(--white);
+  padding-left: 14px;
+  padding-right: 14px;
+  margin-left: -14px;
 }
 .footer-link:active {
   background: var(--brand-primary, #284028);
@@ -750,12 +799,15 @@ spline-viewer {
   background: var(--bg);
   border: 1px solid var(--elements-stroke);
   width: min(1300px, 95vw);
+  height: 796px;
+  min-height: 796px;
   max-height: 90vh;
   overflow-y: auto;
   position: relative;
   padding: 60px 55px 60px;
   scrollbar-width: thin;
   scrollbar-color: var(--elements-stroke) transparent;
+  box-sizing: border-box;
 }
 .modal-container::-webkit-scrollbar { width: 6px; }
 .modal-container::-webkit-scrollbar-track { background: transparent; }
@@ -813,7 +865,10 @@ spline-viewer {
   flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 0;
+}
+.cart-item-card + .cart-item-card {
+  margin-top: -1px;
 }
 .cart-item-card {
   background: var(--bg);
@@ -959,12 +1014,57 @@ spline-viewer {
 .btn-outlined:hover { background: rgba(255,255,255,0.08); }
 
 /* ============================================================
-   CHECKOUT LAYOUT
+   CHECKOUT LAYOUT & TOP STEP BAR
 ============================================================ */
+.checkout-steps-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  position: relative;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  margin-bottom: 72px;
+}
+.checkout-step-tab {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 0 21px 0;
+  position: relative;
+  font-family: 'Gotham', sans-serif;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: var(--lh-tight);
+  text-transform: uppercase;
+  color: var(--light-gray);
+  cursor: pointer;
+  transition: color 0.2s;
+}
+.checkout-step-tab .step-num {
+  font-size: 16px;
+  line-height: 1;
+}
+.checkout-step-tab.active {
+  color: #427B42 !important;
+}
+.checkout-step-tab.active::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: #427B42 !important;
+}
+.checkout-step-tab.done {
+  color: #427B42 !important;
+}
+
 .checkout-layout {
   display: flex;
   gap: 24px;
   align-items: flex-start;
+  justify-content: space-between;
 }
 .checkout-form-col {
   flex: 1;
@@ -974,41 +1074,255 @@ spline-viewer {
   min-width: 0;
 }
 .receipt-col {
-  width: 473px;
+  width: 516px;
   flex-shrink: 0;
 }
 
-/* Checkout navigation */
-.checkout-nav {
+/* Step 1 container */
+.step1-box {
+  width: 354px;
   display: flex;
-  align-items: center;
-  gap: 12px;
-  padding-bottom: 20px;
-  border-bottom: 1px solid var(--elements-stroke);
+  flex-direction: column;
+}
+.form-input-354 {
+  width: 354px !important;
+  height: 56px !important;
+}
+.btn-step1 {
+  width: 354px !important;
+  height: 50px !important;
+  margin-top: 24px !important;
+}
+
+/* Step 2 & 3 Box Base (516x474) */
+.checkout-step-box {
+  width: 516px;
+  height: 474px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  overflow: hidden !important;
+  position: relative;
+}
+.form-input-289 {
+  width: 289px !important;
+  height: 56px !important;
+}
+.form-row-two-137 {
+  display: flex !important;
+  align-items: center !important;
+  gap: 15px !important;
+  width: 289px !important;
+}
+.form-row-two-137 .form-input {
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+}
+.form-input-137 {
+  width: 137px !important;
+  height: 56px !important;
+}
+
+/* ============================================================
+   STEP 2: DELIVERY BOX SPACING (EXACT PER FIGMA)
+============================================================ */
+#deliveryStepBox {
+  padding: 0 !important;
+}
+.delivery-title {
   font-family: var(--font-gotham);
   font-weight: 500;
-  flex-wrap: wrap;
-}
-.nav-step {
   font-size: 16px;
   line-height: var(--lh-tight);
-  color: var(--light-gray);
-  min-width: 20px;
-}
-.nav-step.active { color: var(--brand-text); }
-.nav-step.done { color: var(--brand-text); }
-.nav-label {
-  font-size: 15px;
   text-transform: uppercase;
-  color: var(--light-gray);
-  flex-shrink: 0;
+  color: var(--white);
+  margin-top: 44px;
+  margin-left: 95px;
 }
-.nav-label.active { color: var(--brand-text); }
-.nav-line {
-  flex: 1;
-  height: 1px;
-  background: var(--elements-stroke);
-  min-width: 20px;
+.delivery-radio {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  font-family: var(--font-gotham);
+  font-weight: 500;
+  font-size: 15px;
+  line-height: var(--lh-tight);
+  text-transform: uppercase;
+  color: var(--white);
+}
+#radioBranch {
+  margin-top: 34px;
+  margin-left: 49px;
+  gap: 24px;
+}
+.delivery-branch-wrap {
+  display: flex;
+  flex-direction: column;
+  margin-top: 34px;
+  margin-left: 95px;
+  width: 289px;
+}
+.delivery-branch-wrap .field-hint {
+  margin-bottom: 14px;
+  font-family: var(--font-gotham);
+  font-weight: 300;
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--light-gray);
+  letter-spacing: 0.15px;
+}
+.delivery-branch-wrap .form-input + .form-input {
+  margin-top: 16px;
+}
+#radioCourier {
+  margin-left: 49px;
+  gap: 24px;
+}
+#branchFields:not(.hidden) + #radioCourier {
+  margin-top: 42px;
+  margin-bottom: 98px;
+}
+#branchFields.hidden + #radioCourier {
+  margin-top: 24px;
+  margin-bottom: 0;
+}
+.delivery-courier-wrap {
+  display: flex;
+  flex-direction: column;
+  margin-top: 24px;
+  margin-left: 95px;
+  width: 289px;
+  margin-bottom: 45px;
+}
+.delivery-courier-wrap .field-hint {
+  margin-bottom: 14px;
+  font-family: var(--font-gotham);
+  font-weight: 300;
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--light-gray);
+  letter-spacing: 0.15px;
+}
+.delivery-courier-wrap .form-input + .form-input {
+  margin-top: 16px;
+}
+.delivery-courier-wrap .form-row-two-137 {
+  margin-top: 16px;
+}
+
+/* ============================================================
+   STEP 3: PAYMENT BOX SPACING (EXACT PER FIGMA)
+============================================================ */
+#paymentStepBox {
+  padding: 44px 0 33px 0 !important;
+}
+.payment-control {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  font-family: var(--font-gotham);
+  font-weight: 500;
+  font-size: 15px;
+  line-height: var(--lh-tight);
+  text-transform: uppercase;
+  color: var(--white);
+  margin-left: 50px;
+  gap: 24px;
+}
+#radioCard {
+  margin-top: 0;
+}
+#checkDeliveryRow {
+  margin-top: 24px;
+  margin-left: 50px;
+  gap: 24px;
+}
+.payment-card-block {
+  margin-top: 38px;
+  margin-left: 95px;
+  width: 289px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.payment-card-block .form-row-two-137 {
+  display: flex !important;
+  align-items: center !important;
+  gap: 15px !important;
+  width: 289px !important;
+}
+.form-row-two-137 .form-input {
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+}
+#cardFields:not(.hidden) + #radioGPay {
+  margin-top: 50px;
+}
+#cardFields.hidden + #radioGPay {
+  margin-top: 24px;
+}
+#radioGPay {
+  margin-left: 50px;
+  gap: 24px;
+}
+#checkCallbackRow {
+  margin-top: 24px;
+  margin-left: 50px;
+  gap: 24px;
+  margin-bottom: 0;
+}
+
+.checkout-btn-row {
+  display: flex;
+  gap: 18px;
+  width: 516px;
+  margin-top: 24px;
+}
+.btn-checkout-back {
+  display: flex;
+  width: 249px;
+  height: 50px;
+  padding: 16px 34px;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid #FFF;
+  background: transparent;
+  color: #FFF;
+  font-family: 'Gotham', sans-serif;
+  font-weight: 500;
+  font-size: 20px;
+  line-height: var(--lh-tight);
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.btn-checkout-back:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+.btn-checkout-next {
+  display: flex;
+  width: 249px;
+  height: 50px;
+  padding: 16px 34px;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  background: #284028;
+  border: none;
+  color: #FFF;
+  font-family: 'Gotham', sans-serif;
+  font-weight: 500;
+  font-size: 20px;
+  line-height: var(--lh-tight);
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.btn-checkout-next:hover {
+  background: #3a5a3a;
 }
 
 /* Form fields */
@@ -1041,7 +1355,7 @@ spline-viewer {
   line-height: 12px;
   color: var(--white);
   letter-spacing: 0.15px;
-  padding: 4px 0;
+  padding: 8px 0 0 20px;
 }
 .form-input-comment-wrap {
   display: flex;
@@ -1067,20 +1381,6 @@ spline-viewer {
   align-items: center;
 }
 
-/* Delivery toggle */
-.delivery-title {
-  font-family: var(--font-gotham);
-  font-weight: 500;
-  font-size: 16px;
-  line-height: var(--lh-tight);
-  text-transform: uppercase;
-  color: var(--white);
-}
-.delivery-toggle {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
 .radio-option {
   display: flex;
   align-items: center;
@@ -1120,17 +1420,10 @@ spline-viewer {
 }
 .radio-custom.selected::after { opacity: 1; }
 
-/* Payment options */
-.payment-options {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
 /* Checkbox */
 .checkbox-option {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: 12px;
   cursor: pointer;
   font-family: var(--font-gotham);
@@ -1146,7 +1439,6 @@ spline-viewer {
   height: 22px;
   border: 2px solid var(--light-gray);
   flex-shrink: 0;
-  margin-top: 1px;
   position: relative;
   transition: background 0.2s, border-color 0.2s;
 }
@@ -1168,16 +1460,20 @@ spline-viewer {
 }
 
 /* ============================================================
-   RECEIPT WIDGET
+   RECEIPT WIDGET (ADAPTIVE HEIGHT)
 ============================================================ */
 .receipt-widget {
   background: var(--bg);
-  border: 1px solid var(--elements-stroke);
+  border: 1px solid rgba(255, 255, 255, 0.2);
   overflow: hidden;
-  padding: 39px 32px;
+  padding: 36px 40px 41px 40px;
   display: flex;
   flex-direction: column;
-  gap: 43px;
+  gap: 32px;
+  width: 516px;
+  height: auto !important;
+  min-height: unset !important;
+  box-sizing: border-box;
 }
 .receipt-heading {
   font-family: var(--font-gotham);
@@ -1265,14 +1561,24 @@ spline-viewer {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 40px;
-  padding: 40px 0;
+  justify-content: center;
+  height: 100%;
+  min-height: 650px;
+  padding: 0;
+  width: 100%;
 }
 .confirmed-box {
   background: var(--brand-dark);
   padding: 48px 61px;
   width: 724px;
   max-width: 100%;
+}
+.confirmed-btn-row {
+  width: 724px;
+  max-width: 100%;
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 24px;
 }
 .confirmed-content {
   display: flex;
@@ -1415,19 +1721,12 @@ spline-viewer {
 .char-card .char-hover-price,
 .char-card .char-hover-cta,
 .site-footer .footer-link,
-.accordion-body p,
 .qty-display {
   font-family: 'Gotham', sans-serif !important;
   font-weight: 300 !important;
 }
 
 /* Inter (400) */
-.sticker-specs,
-.sticker-specs span,
-#detailCharSpecs,
-#detailCharSpecs span,
-.spec-green,
-.spec-sep,
 .acc-title {
   font-family: 'Inter', sans-serif !important;
   font-weight: 400 !important;
@@ -1437,9 +1736,21 @@ spline-viewer {
 .acc-hint {
   font-family: 'Fira Mono', monospace !important;
   font-weight: 400 !important;
+  font-size: 16px !important;
 }
 
-/* Single Sticker Card Button Placement */
+.accordion-body p,
+.sticker-specs,
+.sticker-specs span,
+#detailCharSpecs,
+#detailCharSpecs span,
+.spec-green,
+.spec-sep {
+  font-family: 'Fira Mono', monospace !important;
+  font-weight: 400 !important;
+}
+
+/* Single Sticker Card Button & Price Placement */
 .char-card .char-hover-cta {
   position: absolute !important;
   right: 0 !important;
@@ -1451,5 +1762,15 @@ spline-viewer {
 .char-card .char-hover-price {
   position: absolute !important;
   left: 24px !important;
-  bottom: 24px !important;
+  bottom: 12px !important;
+}
+
+/* Single Sticker Silhouettes Scale */
+.char-card-img[src*="sauron"],
+.char-card-img[src*="nazgul"] {
+  transform: scale(0.84) !important;
+}
+.char-card:hover .char-card-img[src*="sauron"],
+.char-card:hover .char-card-img[src*="nazgul"] {
+  transform: scale(0.88) !important;
 }

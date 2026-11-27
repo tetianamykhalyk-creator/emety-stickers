@@ -143,7 +143,7 @@
       <div class="char-card-hover-overlay">
         <span class="char-hover-name">Саурон</span>
         <span class="char-hover-price">35 ГРН</span>
-        <span class="char-hover-cta">В КОШИК <img src="./assets/arrow-up-right.svg" alt=""></span>
+        <span class="char-hover-cta" onclick="addCharFromGrid(0, event)">В КОШИК <img src="./assets/arrow-up-right.svg" alt=""></span>
       </div>
     </button>
     <button class="char-card" onclick="selectCharacter(1)" data-idx="1">
@@ -153,7 +153,7 @@
       <div class="char-card-hover-overlay">
         <span class="char-hover-name">Барлог</span>
         <span class="char-hover-price">35 ГРН</span>
-        <span class="char-hover-cta">В КОШИК <img src="./assets/arrow-up-right.svg" alt=""></span>
+        <span class="char-hover-cta" onclick="addCharFromGrid(1, event)">В КОШИК <img src="./assets/arrow-up-right.svg" alt=""></span>
       </div>
     </button>
     <button class="char-card" onclick="selectCharacter(2)" data-idx="2">
@@ -163,7 +163,7 @@
       <div class="char-card-hover-overlay">
         <span class="char-hover-name">Назгул</span>
         <span class="char-hover-price">35 ГРН</span>
-        <span class="char-hover-cta">В КОШИК <img src="./assets/arrow-up-right.svg" alt=""></span>
+        <span class="char-hover-cta" onclick="addCharFromGrid(2, event)">В КОШИК <img src="./assets/arrow-up-right.svg" alt=""></span>
       </div>
     </button>
     <button class="char-card" onclick="selectCharacter(3)" data-idx="3">
@@ -173,7 +173,7 @@
       <div class="char-card-hover-overlay">
         <span class="char-hover-name">Ельфи Лихолісся</span>
         <span class="char-hover-price">35 ГРН</span>
-        <span class="char-hover-cta">В КОШИК <img src="./assets/arrow-up-right.svg" alt=""></span>
+        <span class="char-hover-cta" onclick="addCharFromGrid(3, event)">В КОШИК <img src="./assets/arrow-up-right.svg" alt=""></span>
       </div>
     </button>
     <button class="char-card" onclick="selectCharacter(4)" data-idx="4">
@@ -183,7 +183,7 @@
       <div class="char-card-hover-overlay">
         <span class="char-hover-name">Смауг</span>
         <span class="char-hover-price">35 ГРН</span>
-        <span class="char-hover-cta">В КОШИК <img src="./assets/arrow-up-right.svg" alt=""></span>
+        <span class="char-hover-cta" onclick="addCharFromGrid(4, event)">В КОШИК <img src="./assets/arrow-up-right.svg" alt=""></span>
       </div>
     </button>
     <button class="char-card" onclick="selectCharacter(5)" data-idx="5">
@@ -193,7 +193,7 @@
       <div class="char-card-hover-overlay">
         <span class="char-hover-name">Імладріс</span>
         <span class="char-hover-price">35 ГРН</span>
-        <span class="char-hover-cta">В КОШИК <img src="./assets/arrow-up-right.svg" alt=""></span>
+        <span class="char-hover-cta" onclick="addCharFromGrid(5, event)">В КОШИК <img src="./assets/arrow-up-right.svg" alt=""></span>
       </div>
     </button>
   </div>
@@ -217,7 +217,7 @@
     <div class="sticker-card-info">
       <div class="sticker-card-details">
         <div class="sticker-price-block">
-          <div class="sticker-price" id="detailCharPrice">150 грн</div>
+          <div class="sticker-price" id="detailCharPrice">35 грн</div>
           <div class="sticker-specs" id="detailCharSpecs">
             <span class="spec-green">4*2 см</span>
             <span class="spec-sep">/</span>
@@ -270,16 +270,20 @@
 ============================================================ -->
 <footer class="site-footer">
   <div class="footer-inner">
-    <img src="./assets/lord-of-the-ring-bg.svg" alt="" class="footer-bg-img">
-    <div class="footer-nav">
+    <div class="footer-col-logo">
+      <img src="./assets/lord-of-the-ring-bg.svg" alt="" class="footer-bg-img">
+    </div>
+    <div class="footer-col-nav1">
       <div class="footer-col">
         <a href="#" class="footer-link">Головна <img src="./assets/arrow-up-right.svg" alt=""></a>
         <a href="#" class="footer-link" onclick="scrollToCatalog(); return false;">Стікерпак <img src="./assets/arrow-up-right.svg" alt=""></a>
         <a href="#" class="footer-link" onclick="document.getElementById('singlesSection').scrollIntoView({behavior:'smooth'}); return false;">Одиничні <img src="./assets/arrow-up-right.svg" alt=""></a>
       </div>
+    </div>
+    <div class="footer-col-nav2">
       <div class="footer-col">
-        <a href="https://www.instagram.com" target="_blank" class="footer-link">Instagram <img src="./assets/arrow-up-right.svg" alt=""></a>
         <a href="https://www.behance.net" target="_blank" class="footer-link">Behance <img src="./assets/arrow-up-right.svg" alt=""></a>
+        <a href="https://www.instagram.com" target="_blank" class="footer-link">Instagram <img src="./assets/arrow-up-right.svg" alt=""></a>
         <a href="#section3d" class="footer-link">3d Візуалізація <img src="./assets/arrow-up-right.svg" alt=""></a>
       </div>
     </div>
@@ -318,28 +322,34 @@
 
     <!-- STEP 1: Personal Info -->
     <div class="modal-step hidden" id="stepPersonal">
+      <div class="checkout-steps-bar">
+        <div class="checkout-step-tab active" data-step="1" onclick="goToStep(1)">
+          <span class="step-num">1</span>
+          <span class="step-title">Особисті дані</span>
+        </div>
+        <div class="checkout-step-tab" data-step="2" onclick="goToStep(2)">
+          <span class="step-num">2</span>
+          <span class="step-title">Доставка</span>
+        </div>
+        <div class="checkout-step-tab" data-step="3" onclick="goToStep(3)">
+          <span class="step-num">3</span>
+          <span class="step-title">Оплата</span>
+        </div>
+      </div>
       <div class="checkout-layout">
         <div class="checkout-form-col">
-          <div class="checkout-nav">
-            <span class="nav-step active">1</span>
-            <span class="nav-label active">Особисті дані</span>
-            <div class="nav-line"></div>
-            <span class="nav-step">2</span>
-            <span class="nav-label">Доставка</span>
-            <div class="nav-line"></div>
-            <span class="nav-step">3</span>
-            <span class="nav-label">Оплата</span>
-          </div>
-          <div class="form-fields">
-            <input type="tel" class="form-input" id="inp_phone" placeholder="Номер телефону" required>
-            <input type="text" class="form-input" id="inp_name" placeholder="Ім'я" required>
-            <input type="text" class="form-input" id="inp_surname" placeholder="Прізвище" required>
-            <div class="form-input-comment-wrap">
-              <input type="email" class="form-input" id="inp_email" placeholder="Email">
-              <span class="form-hint">Для отримання повідомлень про замовлення</span>
+          <div class="step1-box">
+            <div class="form-fields">
+              <input type="tel" class="form-input form-input-354" id="inp_phone" placeholder="Номер телефону" required>
+              <input type="text" class="form-input form-input-354" id="inp_name" placeholder="Ім'я" required>
+              <input type="text" class="form-input form-input-354" id="inp_surname" placeholder="Прізвище" required>
+              <div class="form-input-comment-wrap" style="width: 354px;">
+                <input type="email" class="form-input form-input-354" id="inp_email" placeholder="Email">
+                <span class="form-hint">Для отримання повідомлень про замовлення</span>
+              </div>
             </div>
+            <button class="btn-primary btn-step1" onclick="goToStep(2)">Далі</button>
           </div>
-          <button class="btn-primary" onclick="goToStep(2)">Далі</button>
         </div>
         <div class="receipt-col" id="receiptStep1"></div>
       </div>
@@ -347,42 +357,58 @@
 
     <!-- STEP 2: Delivery -->
     <div class="modal-step hidden" id="stepDelivery">
+      <div class="checkout-steps-bar">
+        <div class="checkout-step-tab done" data-step="1" onclick="goToStep(1)">
+          <span class="step-num">1</span>
+          <span class="step-title">Особисті дані</span>
+        </div>
+        <div class="checkout-step-tab active" data-step="2" onclick="goToStep(2)">
+          <span class="step-num">2</span>
+          <span class="step-title">Доставка</span>
+        </div>
+        <div class="checkout-step-tab" data-step="3" onclick="goToStep(3)">
+          <span class="step-num">3</span>
+          <span class="step-title">Оплата</span>
+        </div>
+      </div>
       <div class="checkout-layout">
         <div class="checkout-form-col">
-          <div class="checkout-nav">
-            <span class="nav-step done">1</span>
-            <span class="nav-label">Особисті дані</span>
-            <div class="nav-line"></div>
-            <span class="nav-step active">2</span>
-            <span class="nav-label active">Доставка</span>
-            <div class="nav-line"></div>
-            <span class="nav-step">3</span>
-            <span class="nav-label">Оплата</span>
-          </div>
-          <div class="delivery-title">Доставка Новою Поштою</div>
-          <div class="delivery-toggle">
-            <label class="radio-option" id="radioBranch">
-              <span class="radio-custom selected" id="radioIconBranch" onclick="switchDelivery('branch')"></span>
+          <div class="checkout-step-box" id="deliveryStepBox">
+            <div class="delivery-title">ДОСТАВКА НОВОЮ ПОШТОЮ</div>
+            
+            <!-- НА ВІДДІЛЕННЯ radio row -->
+            <label class="radio-option delivery-radio" id="radioBranch" onclick="switchDelivery('branch')">
+              <span class="radio-custom selected" id="radioIconBranch"></span>
               <span class="radio-text">На відділення</span>
             </label>
-            <label class="radio-option" id="radioCourier">
-              <span class="radio-custom" id="radioIconCourier" onclick="switchDelivery('courier')"></span>
+
+            <!-- Branch inputs block -->
+            <div class="delivery-branch-wrap" id="branchFields">
+              <p class="field-hint">Виберіть своє місто</p>
+              <input type="text" class="form-input form-input-289" id="inp_city" placeholder="Місто" required>
+              <input type="text" class="form-input form-input-289" id="inp_branch" placeholder="Відділення або поштомат" required>
+            </div>
+
+            <!-- КУР'ЄРОМ НОВОЇ ПОШТИ radio row -->
+            <label class="radio-option delivery-radio" id="radioCourier" onclick="switchDelivery('courier')">
+              <span class="radio-custom" id="radioIconCourier"></span>
               <span class="radio-text">Кур'єром Нової Пошти</span>
             </label>
+
+            <!-- Courier inputs block -->
+            <div class="delivery-courier-wrap hidden" id="courierFields" style="display: none;">
+              <p class="field-hint">Виберіть своє місто</p>
+              <input type="text" class="form-input form-input-289" id="inp_city2" placeholder="Місто" required>
+              <input type="text" class="form-input form-input-289" id="inp_street" placeholder="Вулиця" required>
+              <div class="form-row-two-137">
+                <input type="text" class="form-input form-input-137" id="inp_house" placeholder="Будинок" required>
+                <input type="text" class="form-input form-input-137" id="inp_apt" placeholder="Квартира">
+              </div>
+            </div>
           </div>
-          <div class="form-fields" id="branchFields">
-            <p class="field-hint">Виберіть своє місто</p>
-            <input type="text" class="form-input" id="inp_city" placeholder="Місто" required>
-            <input type="text" class="form-input" id="inp_branch" placeholder="Відділення або поштомат" required>
-          </div>
-          <div class="form-fields hidden" id="courierFields">
-            <p class="field-hint">Виберіть своє місто</p>
-            <input type="text" class="form-input" id="inp_city2" placeholder="Місто" required>
-            <input type="text" class="form-input" id="inp_address" placeholder="Вулиця, будинок, квартира" required>
-          </div>
-          <div class="form-btn-row">
-            <button class="btn-outlined" onclick="goToStep(1)">Назад</button>
-            <button class="btn-primary" onclick="goToStep(3)">Вперед</button>
+          <div class="checkout-btn-row">
+            <button class="btn-checkout-back" onclick="goToStep(1)">Назад</button>
+            <button class="btn-checkout-next" onclick="goToStep(3)">Вперед</button>
           </div>
         </div>
         <div class="receipt-col" id="receiptStep2"></div>
@@ -391,50 +417,61 @@
 
     <!-- STEP 3: Payment -->
     <div class="modal-step hidden" id="stepPayment">
+      <div class="checkout-steps-bar">
+        <div class="checkout-step-tab done" data-step="1" onclick="goToStep(1)">
+          <span class="step-num">1</span>
+          <span class="step-title">Особисті дані</span>
+        </div>
+        <div class="checkout-step-tab done" data-step="2" onclick="goToStep(2)">
+          <span class="step-num">2</span>
+          <span class="step-title">Доставка</span>
+        </div>
+        <div class="checkout-step-tab active" data-step="3" onclick="goToStep(3)">
+          <span class="step-num">3</span>
+          <span class="step-title">Оплата</span>
+        </div>
+      </div>
       <div class="checkout-layout">
         <div class="checkout-form-col">
-          <div class="checkout-nav">
-            <span class="nav-step done">1</span>
-            <span class="nav-label">Особисті дані</span>
-            <div class="nav-line"></div>
-            <span class="nav-step done">2</span>
-            <span class="nav-label">Доставка</span>
-            <div class="nav-line"></div>
-            <span class="nav-step active">3</span>
-            <span class="nav-label active">Оплата</span>
-          </div>
-          <div class="payment-options">
-            <label class="radio-option" id="radioCard">
-              <span class="radio-custom selected" id="radioIconCard" onclick="switchPayment('card')"></span>
+          <div class="checkout-step-box" id="paymentStepBox">
+            <!-- 1. Radio ПОВНА ОПЛАТА КАРТКОЮ -->
+            <label class="radio-option payment-control" id="radioCard" onclick="switchPayment('card')">
+              <span class="radio-custom selected" id="radioIconCard"></span>
               <span class="radio-text">Повна оплата карткою</span>
             </label>
-            <div class="form-fields" id="cardFields">
-              <input type="text" class="form-input" id="inp_card" placeholder="Номер картки" maxlength="19">
-              <div class="form-row-two">
-                <input type="text" class="form-input" id="inp_exp" placeholder="Термін дії">
-                <input type="text" class="form-input" id="inp_cvv" placeholder="CVV" maxlength="3">
-              </div>
-            </div>
-            <label class="radio-option" id="radioGPay">
-              <span class="radio-custom" id="radioIconGPay" onclick="switchPayment('gpay')"></span>
-              <span class="radio-text">Google Pay</span>
-            </label>
-          </div>
-          <div class="form-fields">
-            <label class="checkbox-option">
+
+            <!-- 2. Checkbox Я хочу сплатити доставку зараз (+115 грн) -->
+            <label class="checkbox-option payment-control" id="checkDeliveryRow">
               <input type="checkbox" id="payDelivery" onchange="toggleDeliveryFee()">
               <span class="checkbox-custom"></span>
-              <span class="checkbox-text">Я хочу сплатити доставку зараз (+110 грн)</span>
+              <span class="checkbox-text">Я хочу сплатити доставку<br>зараз (+115 грн)</span>
             </label>
-            <label class="checkbox-option">
+
+            <!-- 3 & 4. Card inputs -->
+            <div class="payment-card-block" id="cardFields">
+              <input type="text" class="form-input form-input-289" id="inp_card" placeholder="Номер картки" maxlength="19">
+              <div class="form-row-two-137">
+                <input type="text" class="form-input form-input-137" id="inp_exp" placeholder="Термін дії">
+                <input type="text" class="form-input form-input-137" id="inp_cvv" placeholder="CVV" maxlength="3">
+              </div>
+            </div>
+
+            <!-- 5. Radio GOOGLE PAY -->
+            <label class="radio-option payment-control" id="radioGPay" onclick="switchPayment('gpay')">
+              <span class="radio-custom" id="radioIconGPay"></span>
+              <span class="radio-text">Google Pay</span>
+            </label>
+
+            <!-- 6. Checkbox Передзвоніть у мене є питання по замовленню -->
+            <label class="checkbox-option payment-control" id="checkCallbackRow">
               <input type="checkbox" id="callbackCheck">
               <span class="checkbox-custom"></span>
               <span class="checkbox-text">Передзвоніть — у мене є питання по замовленню</span>
             </label>
           </div>
-          <div class="form-btn-row">
-            <button class="btn-outlined" onclick="goToStep(2)">Назад</button>
-            <button class="btn-primary" onclick="confirmOrder()">Підтвердити</button>
+          <div class="checkout-btn-row">
+            <button class="btn-checkout-back" onclick="goToStep(2)">Назад</button>
+            <button class="btn-checkout-next" onclick="confirmOrder()">Підтвердити</button>
           </div>
         </div>
         <div class="receipt-col" id="receiptStep3"></div>
@@ -456,7 +493,9 @@
             </div>
           </div>
         </div>
-        <button class="btn-outlined" onclick="closeModal(); clearCart();">Продовжити покупки</button>
+        <div class="confirmed-btn-row">
+          <button class="btn-outlined" onclick="closeModal(); clearCart();">Продовжити покупки</button>
+        </div>
       </div>
     </div>
 
