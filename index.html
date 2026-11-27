@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>eMETY — Стікерпак Володар Перстня</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400&family=Fira+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="https://cdn.spline.design/@splinetool/viewer@2.0.183/build/spline-viewer.webgl.js"></script>
+</head>
+<body>
+
+<!-- ============================================================
+     HEADER
+============================================================ -->
+<header class="site-header">
+  <div class="header-inner">
+    <div class="logo">eMETY</div>
+    <nav class="header-nav">
+      <button class="nav-btn" onclick="scrollToCatalog()">Стікери</button>
+      <button class="nav-btn cart-nav-btn" onclick="openCartModal()">
+        Кошик
+        <img src="./assets/cart-icon.svg" alt="кошик" class="cart-icon-img">
+        <span class="cart-counter" id="cartCounter">0</span>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<!-- ============================================================
+     HERO
+============================================================ -->
+<section class="hero-section">
+  <div class="hero-content">
+    <img src="./assets/lord-of-the-ring-bg.svg" alt="" class="hero-bg-svg">
+    <div class="hero-sticker-label">стікерпак</div>
+    <div class="hero-sticker-img">
+      <img src="./assets/hero-stickerpack.png" alt="Стікерпак Володар Перстня">
+    </div>
+    <div class="hero-name">
+      <span>Володар Перстня</span>
+      <img src="./assets/vector-star.svg" alt="" class="hero-star">
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     3D SECTION
+============================================================ -->
+<section class="section-3d" id="section3d">
+  <div class="section-3d-label-top">3d візуалізація</div>
+  <div class="spline-container">
+    <spline-viewer url="https://prod.spline.design/LxYZEDWKdKxeNSzY/scene.splinecode" background="transparent"></spline-viewer>
+  </div>
+  <div class="section-3d-label-bottom">Покрути</div>
+</section>
+
+<!-- ============================================================
+     CATALOG SECTION TITLE
+============================================================ -->
+<section class="catalog-title-section" id="catalogSection">
+  <h2 class="catalog-heading">Каталог</h2>
+</section>
+
+<!-- ============================================================
+     STICKER PACK CARD
+============================================================ -->
+<section class="sticker-card-section section-border">
+  <div class="sticker-card-inner">
+    <!-- Left: image column -->
+    <div class="sticker-card-left">
+      <div class="sticker-card-type-label">Серія персонажів</div>
+      <div class="sticker-card-image-wrap">
+        <img src="./assets/stickerpack-catalog.png" alt="Стікерпак" class="sticker-card-img">
+      </div>
+    </div>
+    <!-- Center label -->
+    <div class="sticker-card-center-label">Стікерпак</div>
+    <!-- Right: info -->
+    <div class="sticker-card-info">
+      <div class="sticker-card-details">
+        <div class="sticker-price-block">
+          <div class="sticker-price">150 грн</div>
+          <div class="sticker-specs">
+            <span class="spec-green">а5</span>
+            <span class="spec-sep">/</span>
+            <span class="spec-green">матова ламінація</span>
+          </div>
+        </div>
+        <div class="accordion-group" id="packAccordion">
+          <div class="accordion-item">
+            <button class="accordion-trigger" onclick="toggleAccordion(this)">
+              <span class="acc-title">ДЛЯ ФАНІВ</span>
+              <span class="acc-right">
+                <span class="acc-hint">цікавинка</span>
+                <img src="./assets/chevron-down.svg" alt="" class="acc-chevron">
+              </span>
+            </button>
+            <div class="accordion-body">
+              <p>Стікерпак «Володар Перстня» — колекція унікальних стікерів із найвидатнішими персонажами і символами культового епосу Дж.Р.Р.Толкіна. Кожен стікер — це окремий витвір мистецтва у форматі А5 на матовій ламінованій основі.</p>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <button class="accordion-trigger" onclick="toggleAccordion(this)">
+              <span class="acc-title">НА ПОДАРУНОК</span>
+              <span class="acc-right">
+                <span class="acc-hint">для кого цей стікер</span>
+                <img src="./assets/chevron-down.svg" alt="" class="acc-chevron">
+              </span>
+            </button>
+            <div class="accordion-body">
+              <p>Ідеальний подарунок для будь-якого фаната «Володаря Перстня» — від підлітків до дорослих цінителів фентезі. Підійде для іменин, дня народження або просто як приємний сюрприз для того, хто обожнює Середзем'я.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="sticker-card-buttons">
+        <div class="qty-selector" id="packQtySelector">
+          <button class="qty-btn" onclick="changeQty('pack', -1)">−</button>
+          <div class="qty-display"><span id="packQty">1</span></div>
+          <button class="qty-btn" onclick="changeQty('pack', 1)">+</button>
+        </div>
+        <button class="btn-add-to-cart" onclick="addToCart('pack', 'Стікерпак', 150, './assets/stickerpack-catalog.png', 'А5 / матова ламінація')">
+          В КОШИК
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SINGLES CATALOG GRID
+============================================================ -->
+<section class="singles-section" id="singlesSection">
+  <p class="singles-label">Одиничні стікери</p>
+  <div class="singles-grid">
+    <button class="char-card" onclick="selectCharacter(0)" data-idx="0">
+      <div class="char-card-img-wrap">
+        <img src="./assets/char-sauron.png" alt="Саурон" class="char-card-img">
+      </div>
+      <div class="char-card-hover-overlay">
+        <span class="char-hover-name">Саурон</span>
+        <span class="char-hover-price">35 ГРН</span>
+        <span class="char-hover-cta">В КОШИК <img src="./assets/arrow-up-right.svg" alt=""></span>
+      </div>
+    </button>
+    <button class="char-card" onclick="selectCharacter(1)" data-idx="1">
+      <div class="char-card-img-wrap">
+        <img src="./assets/char-barlog.png" alt="Барлог" class="char-card-img">
+      </div>
+      <div class="char-card-hover-overlay">
+        <span class="char-hover-name">Барлог</span>
+        <span class="char-hover-price">35 ГРН</span>
+        <span class="char-hover-cta">В КОШИК <img src="./assets/arrow-up-right.svg" alt=""></span>
+      </div>
+    </button>
+    <button class="char-card" onclick="selectCharacter(2)" data-idx="2">
+      <div class="char-card-img-wrap">
+        <img src="./assets/char-nazgul.png" alt="Назгул" class="char-card-img">
+      </div>
+      <div class="char-card-hover-overlay">
+        <span class="char-hover-name">Назгул</span>
+        <span class="char-hover-price">35 ГРН</span>
+        <span class="char-hover-cta">В КОШИК <img src="./assets/arrow-up-right.svg" alt=""></span>
+      </div>
+    </button>
+    <button class="char-card" onclick="selectCharacter(3)" data-idx="3">
+      <div class="char-card-img-wrap">
+        <img src="./assets/char-woodland.png" alt="Ельфи Лихолісся" class="char-card-img">
+      </div>
+      <div class="char-card-hover-overlay">
+        <span class="char-hover-name">Ельфи Лихолісся</span>
+        <span class="char-hover-price">35 ГРН</span>
+        <span class="char-hover-cta">В КОШИК <img src="./assets/arrow-up-right.svg" alt=""></span>
+      </div>
+    </button>
+    <button class="char-card" onclick="selectCharacter(4)" data-idx="4">
+      <div class="char-card-img-wrap">
+        <img src="./assets/char-smaug.png" alt="Смауг" class="char-card-img">
+      </div>
+      <div class="char-card-hover-overlay">
+        <span class="char-hover-name">Смауг</span>
+        <span class="char-hover-price">35 ГРН</span>
+        <span class="char-hover-cta">В КОШИК <img src="./assets/arrow-up-right.svg" alt=""></span>
+      </div>
+    </button>
+    <button class="char-card" onclick="selectCharacter(5)" data-idx="5">
+      <div class="char-card-img-wrap">
+        <img src="./assets/char-imladris.png" alt="Імладріс" class="char-card-img">
+      </div>
+      <div class="char-card-hover-overlay">
+        <span class="char-hover-name">Імладріс</span>
+        <span class="char-hover-price">35 ГРН</span>
+        <span class="char-hover-cta">В КОШИК <img src="./assets/arrow-up-right.svg" alt=""></span>
+      </div>
+    </button>
+  </div>
+</section>
+
+<!-- ============================================================
+     SINGLE CHARACTER DETAIL SECTION
+============================================================ -->
+<section class="sticker-card-section section-border" id="charDetailSection">
+  <div class="sticker-card-inner">
+    <!-- Left: image column -->
+    <div class="sticker-card-left">
+      <div class="sticker-card-type-label" id="detailCharLabel">Саурон</div>
+      <div class="sticker-card-image-wrap" id="detailCharImgWrap">
+        <img src="./assets/char-sauron.png" alt="" class="sticker-card-img" id="detailCharImg">
+      </div>
+    </div>
+    <!-- Center label -->
+    <div class="sticker-card-center-label">Одиничні</div>
+    <!-- Right: info -->
+    <div class="sticker-card-info">
+      <div class="sticker-card-details">
+        <div class="sticker-price-block">
+          <div class="sticker-price" id="detailCharPrice">150 грн</div>
+          <div class="sticker-specs" id="detailCharSpecs">
+            <span class="spec-green">4*2 см</span>
+            <span class="spec-sep">/</span>
+            <span class="spec-green">матова ламінація</span>
+          </div>
+        </div>
+        <div class="accordion-group" id="charAccordion">
+          <div class="accordion-item">
+            <button class="accordion-trigger" onclick="toggleAccordion(this)">
+              <span class="acc-title">ДЛЯ ФАНІВ</span>
+              <span class="acc-right">
+                <span class="acc-hint">цікавинка</span>
+                <img src="./assets/chevron-down.svg" alt="" class="acc-chevron">
+              </span>
+            </button>
+            <div class="accordion-body">
+              <p id="detailFanText">Саурон — це не його справжнє ім'я, а зневажливе прізвисько, яке йому дали ельфи, що означає «Огидний» або «Зламаний». Сам же він називав себе Тар-Майрон («Чудовий Володар») і люто ненавидів, коли вороги кликали його Сауроном.</p>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <button class="accordion-trigger" onclick="toggleAccordion(this)">
+              <span class="acc-title">НА ПОДАРУНОК</span>
+              <span class="acc-right">
+                <span class="acc-hint">для кого цей стікер</span>
+                <img src="./assets/chevron-down.svg" alt="" class="acc-chevron">
+              </span>
+            </button>
+            <div class="accordion-body">
+              <p id="detailGiftText">Звісно, Саурон — абсолютне зло і головний рушій усіх неприємностей у світі Толкіна. Але його канонічний шолом і харизма настільки потужні, що навіть темна сторона виглядає дуже епічно. Якщо хочеш вразити фаната — бери не вагаючись, від цього образу всі будуть у захваті!</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="sticker-card-buttons">
+        <div class="qty-selector" id="charQtySelector">
+          <button class="qty-btn" onclick="changeQty('char', -1)">−</button>
+          <div class="qty-display"><span id="charQty">1</span></div>
+          <button class="qty-btn" onclick="changeQty('char', 1)">+</button>
+        </div>
+        <button class="btn-add-to-cart" id="charAddBtn" onclick="addSelectedChar()">
+          В КОШИК
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FOOTER
+============================================================ -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <img src="./assets/lord-of-the-ring-bg.svg" alt="" class="footer-bg-img">
+    <div class="footer-nav">
+      <div class="footer-col">
+        <a href="#" class="footer-link">Головна <img src="./assets/arrow-up-right.svg" alt=""></a>
+        <a href="#" class="footer-link" onclick="scrollToCatalog(); return false;">Стікерпак <img src="./assets/arrow-up-right.svg" alt=""></a>
+        <a href="#" class="footer-link" onclick="document.getElementById('singlesSection').scrollIntoView({behavior:'smooth'}); return false;">Одиничні <img src="./assets/arrow-up-right.svg" alt=""></a>
+      </div>
+      <div class="footer-col">
+        <a href="https://www.instagram.com" target="_blank" class="footer-link">Instagram <img src="./assets/arrow-up-right.svg" alt=""></a>
+        <a href="https://www.behance.net" target="_blank" class="footer-link">Behance <img src="./assets/arrow-up-right.svg" alt=""></a>
+        <a href="#section3d" class="footer-link">3d Візуалізація <img src="./assets/arrow-up-right.svg" alt=""></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ============================================================
+     CHECKOUT MODAL
+============================================================ -->
+<div class="modal-backdrop" id="modalBackdrop" onclick="closeModalOnBackdrop(event)">
+  <div class="modal-container" id="modalContainer">
+    <button class="modal-close" onclick="closeModal()">×</button>
+
+    <!-- STEP 0: Cart -->
+    <div class="modal-step" id="stepCart">
+      <h2 class="modal-title">Кошик</h2>
+      <!-- Empty cart -->
+      <div class="cart-empty" id="cartEmpty">
+        <p class="cart-empty-msg">Ваш кошик порожній</p>
+        <button class="btn-outlined" onclick="closeModal(); scrollToCatalog();">Перейти до каталогу</button>
+      </div>
+      <!-- Cart items -->
+      <div class="cart-items-wrap" id="cartItemsWrap">
+        <div class="cart-items-list" id="cartItemsList"></div>
+        <div class="cart-summary-panel">
+          <div class="cart-total-row">
+            <span class="cart-total-label">Разом:</span>
+            <span class="cart-total-amount" id="cartTotal">0 грн</span>
+          </div>
+          <button class="btn-primary btn-full" id="checkoutBtn" onclick="goToStep(1)">
+            Оформити замовлення
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 1: Personal Info -->
+    <div class="modal-step hidden" id="stepPersonal">
+      <div class="checkout-layout">
+        <div class="checkout-form-col">
+          <div class="checkout-nav">
+            <span class="nav-step active">1</span>
+            <span class="nav-label active">Особисті дані</span>
+            <div class="nav-line"></div>
+            <span class="nav-step">2</span>
+            <span class="nav-label">Доставка</span>
+            <div class="nav-line"></div>
+            <span class="nav-step">3</span>
+            <span class="nav-label">Оплата</span>
+          </div>
+          <div class="form-fields">
+            <input type="tel" class="form-input" id="inp_phone" placeholder="Номер телефону" required>
+            <input type="text" class="form-input" id="inp_name" placeholder="Ім'я" required>
+            <input type="text" class="form-input" id="inp_surname" placeholder="Прізвище" required>
+            <div class="form-input-comment-wrap">
+              <input type="email" class="form-input" id="inp_email" placeholder="Email">
+              <span class="form-hint">Для отримання повідомлень про замовлення</span>
+            </div>
+          </div>
+          <button class="btn-primary" onclick="goToStep(2)">Далі</button>
+        </div>
+        <div class="receipt-col" id="receiptStep1"></div>
+      </div>
+    </div>
+
+    <!-- STEP 2: Delivery -->
+    <div class="modal-step hidden" id="stepDelivery">
+      <div class="checkout-layout">
+        <div class="checkout-form-col">
+          <div class="checkout-nav">
+            <span class="nav-step done">1</span>
+            <span class="nav-label">Особисті дані</span>
+            <div class="nav-line"></div>
+            <span class="nav-step active">2</span>
+            <span class="nav-label active">Доставка</span>
+            <div class="nav-line"></div>
+            <span class="nav-step">3</span>
+            <span class="nav-label">Оплата</span>
+          </div>
+          <div class="delivery-title">Доставка Новою Поштою</div>
+          <div class="delivery-toggle">
+            <label class="radio-option" id="radioBranch">
+              <span class="radio-custom selected" id="radioIconBranch" onclick="switchDelivery('branch')"></span>
+              <span class="radio-text">На відділення</span>
+            </label>
+            <label class="radio-option" id="radioCourier">
+              <span class="radio-custom" id="radioIconCourier" onclick="switchDelivery('courier')"></span>
+              <span class="radio-text">Кур'єром Нової Пошти</span>
+            </label>
+          </div>
+          <div class="form-fields" id="branchFields">
+            <p class="field-hint">Виберіть своє місто</p>
+            <input type="text" class="form-input" id="inp_city" placeholder="Місто" required>
+            <input type="text" class="form-input" id="inp_branch" placeholder="Відділення або поштомат" required>
+          </div>
+          <div class="form-fields hidden" id="courierFields">
+            <p class="field-hint">Виберіть своє місто</p>
+            <input type="text" class="form-input" id="inp_city2" placeholder="Місто" required>
+            <input type="text" class="form-input" id="inp_address" placeholder="Вулиця, будинок, квартира" required>
+          </div>
+          <div class="form-btn-row">
+            <button class="btn-outlined" onclick="goToStep(1)">Назад</button>
+            <button class="btn-primary" onclick="goToStep(3)">Вперед</button>
+          </div>
+        </div>
+        <div class="receipt-col" id="receiptStep2"></div>
+      </div>
+    </div>
+
+    <!-- STEP 3: Payment -->
+    <div class="modal-step hidden" id="stepPayment">
+      <div class="checkout-layout">
+        <div class="checkout-form-col">
+          <div class="checkout-nav">
+            <span class="nav-step done">1</span>
+            <span class="nav-label">Особисті дані</span>
+            <div class="nav-line"></div>
+            <span class="nav-step done">2</span>
+            <span class="nav-label">Доставка</span>
+            <div class="nav-line"></div>
+            <span class="nav-step active">3</span>
+            <span class="nav-label active">Оплата</span>
+          </div>
+          <div class="payment-options">
+            <label class="radio-option" id="radioCard">
+              <span class="radio-custom selected" id="radioIconCard" onclick="switchPayment('card')"></span>
+              <span class="radio-text">Повна оплата карткою</span>
+            </label>
+            <div class="form-fields" id="cardFields">
+              <input type="text" class="form-input" id="inp_card" placeholder="Номер картки" maxlength="19">
+              <div class="form-row-two">
+                <input type="text" class="form-input" id="inp_exp" placeholder="Термін дії">
+                <input type="text" class="form-input" id="inp_cvv" placeholder="CVV" maxlength="3">
+              </div>
+            </div>
+            <label class="radio-option" id="radioGPay">
+              <span class="radio-custom" id="radioIconGPay" onclick="switchPayment('gpay')"></span>
+              <span class="radio-text">Google Pay</span>
+            </label>
+          </div>
+          <div class="form-fields">
+            <label class="checkbox-option">
+              <input type="checkbox" id="payDelivery" onchange="toggleDeliveryFee()">
+              <span class="checkbox-custom"></span>
+              <span class="checkbox-text">Я хочу сплатити доставку зараз (+110 грн)</span>
+            </label>
+            <label class="checkbox-option">
+              <input type="checkbox" id="callbackCheck">
+              <span class="checkbox-custom"></span>
+              <span class="checkbox-text">Передзвоніть — у мене є питання по замовленню</span>
+            </label>
+          </div>
+          <div class="form-btn-row">
+            <button class="btn-outlined" onclick="goToStep(2)">Назад</button>
+            <button class="btn-primary" onclick="confirmOrder()">Підтвердити</button>
+          </div>
+        </div>
+        <div class="receipt-col" id="receiptStep3"></div>
+      </div>
+    </div>
+
+    <!-- STEP 4: Confirmed -->
+    <div class="modal-step hidden" id="stepConfirmed">
+      <div class="confirmed-wrap">
+        <div class="confirmed-box">
+          <div class="confirmed-content">
+            <img src="./assets/success-icon.svg" alt="✓" class="confirmed-icon">
+            <div class="confirmed-text">
+              <div class="confirmed-title">
+                <p>ВАШЕ ЗАМОВЛЕННЯ № <span id="orderNumber">4829</span> ПРИЙНЯТО</p>
+                <p>Дякуємо за покупку!</p>
+              </div>
+              <p class="confirmed-sub">Деталі замовлення надіслано на вказану пошту</p>
+            </div>
+          </div>
+        </div>
+        <button class="btn-outlined" onclick="closeModal(); clearCart();">Продовжити покупки</button>
+      </div>
+    </div>
+
+  </div><!-- /.modal-container -->
+</div><!-- /.modal-backdrop -->
+
+<script src="main.js"></script>
+</body>
+</html>
