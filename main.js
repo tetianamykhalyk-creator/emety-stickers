@@ -592,20 +592,33 @@ function setupSplineQuality() {
     try {
       const app = viewer._app || viewer._spline || viewer.spline;
       if (app) {
+        // Crisp Retina rendering — match drawing buffer to physical pixels
+        const ratio = Math.min(window.devicePixelRatio || 1, 2);
         if (app.renderer && typeof app.renderer.setPixelRatio === 'function') {
-          app.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+          app.renderer.setPixelRatio(ratio);
         }
+        // Zoom to 1.4× via scene API (no CSS scale — avoids canvas blur)
         if (typeof app.setZoom === 'function') {
-          app.setZoom(1.35);
+          app.setZoom(1.4);
         } else if (app.camera) {
           if (app.camera.zoom !== undefined) {
-            app.camera.zoom = 1.35;
+            app.camera.zoom = 1.4;
             if (typeof app.camera.updateProjectionMatrix === 'function') {
               app.camera.updateProjectionMatrix();
             }
           }
         }
+        // Sync canvas drawing buffer to clientSize × ratio for sharpness
+        if (app.renderer && app.renderer.domElement) {
+          const c = app.renderer.domElement;
+          const w = Math.floor(c.clientWidth * ratio);
+          const h = Math.floor(c.clientHeight * ratio);
+          if (c.width !== w || c.height !== h) {
+            app.renderer.setSize(c.clientWidth, c.clientHeight, false);
+          }
+        }
       }
+      // Ensure no CSS scale on the shadow-root canvas
       if (viewer.shadowRoot) {
         const canvas = viewer.shadowRoot.querySelector('canvas');
         if (canvas) {
