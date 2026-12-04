@@ -360,7 +360,7 @@ function renderCartStep() {
   list.innerHTML = cart.map(item => `
     <div class="cart-item-card">
       <div class="cart-item-thumb-col">
-        <div class="cart-item-type">${item.type === 'pack' ? 'серія персонажів' : 'одиничний'}</div>
+        <div class="cart-item-type">${item.type === 'pack' ? 'серія<br>персонажів' : 'одиничний'}</div>
         <div class="cart-item-thumb">
           <img src="${item.img}" alt="${item.name}">
         </div>
@@ -547,7 +547,8 @@ function validateDelivery() {
 // ============================================================
 function confirmOrder() {
   const orderNum = Math.floor(1000 + Math.random() * 9000);
-  document.getElementById('orderNumber').textContent = orderNum;
+  const orderEl = document.getElementById('orderNumber');
+  if (orderEl) orderEl.textContent = orderNum;
   showStep('stepConfirmed');
 }
 
@@ -568,7 +569,13 @@ function hideSplineLogo() {
     if (viewer.shadowRoot && !viewer.shadowRoot.querySelector('#hide-spline-logo-style')) {
       const s = document.createElement('style');
       s.id = 'hide-spline-logo-style';
-      s.textContent = '#logo { display: none !important; }';
+      s.textContent = `
+        #logo { display: none !important; }
+        :host, #container, canvas {
+          touch-action: none !important;
+          pointer-events: auto !important;
+        }
+      `;
       viewer.shadowRoot.appendChild(s);
     }
   };
@@ -618,11 +625,22 @@ function setupSplineQuality() {
           }
         }
       }
-      // Ensure no CSS scale on the shadow-root canvas
+      // Ensure no CSS scale and active touch rotation on the shadow-root canvas
       if (viewer.shadowRoot) {
         const canvas = viewer.shadowRoot.querySelector('canvas');
         if (canvas) {
           canvas.style.transform = 'none';
+          canvas.style.touchAction = 'none';
+          canvas.style.pointerEvents = 'auto';
+          if (!canvas.dataset.touchConfigured) {
+            canvas.dataset.touchConfigured = '1';
+            // Prevent vertical page scroll from hijacking single-finger 3D drag
+            canvas.addEventListener('touchmove', (e) => {
+              if (e.touches && e.touches.length === 1) {
+                e.preventDefault();
+              }
+            }, { passive: false });
+          }
         }
       }
     } catch (e) {
